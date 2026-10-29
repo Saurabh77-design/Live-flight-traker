@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Real-Time Flight Tracker</title>
+
+    <!-- Leaflet map stylesheet -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <!-- Our own CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>✈ Flight Tracker</h1>
+        <p>Track flight locations on the map</p>
+    </header>
+
+    <main>
+        <section class="search">
+            <input
+                type="text"
+                id="flightInput"
+                placeholder="Enter flight number, e.g. AI101"
+            >
+
+            <button id="searchBtn">Search Flight</button>
+        </section>
+
+        <p id="status">Loading sample flights...</p>
+
+        <div id="map"></div>
+        
+         
+<div id="flightDetails" class="flight-details">
+    <h3>Aircraft Details</h3>
+    <p id="detailMessage">Click an aircraft marker to view its details.</p>
+
+    <div id="detailContent" hidden>
+        <p><strong>Callsign:</strong> <span id="detailCallsign">-</span></p>
+        <p><strong>Country:</strong> <span id="detailCountry">-</span></p>
+        <p><strong>Altitude:</strong> <span id="detailAltitude">-</span></p>
+        <p><strong>Speed:</strong> <span id="detailSpeed">-</span></p>
+        <p><strong>Heading:</strong> <span id="detailHeading">-</span></p>
+        <p><strong>Latitude:</strong> <span id="detailLatitude">-</span></p>
+        <p><strong>Longitude:</strong> <span id="detailLongitude">-</span></p>
+    </div>
+</div>
+
+
+    </main>
+
+    <!-- Leaflet JavaScript library -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Our own JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>

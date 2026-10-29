@@ -1,0 +1,124 @@
+
+/* Apply consistent sizing */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #172033;
+}
+
+/* Header design */
+header {
+    background-color: #102b4e;
+    color: white;
+    text-align: center;
+    padding: 22px 15px;
+}
+
+header h1 {
+    margin: 0 0 8px;
+}
+
+header p {
+    margin: 0;
+}
+
+/* Main content */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Search area */
+.search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+button {
+    padding: 12px 18px;
+    background-color: #087eaf;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #06658c;
+}
+
+/* Status message */
+#status {
+    color: #475569;
+    margin: 12px 0;
+}
+
+/* Map container */
+#map {
+    height: 500px;
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Responsive design for phones */
+@media (max-width: 500px) {
+    main {
+        padding: 12px;
+    }
+
+    .search {
+        flex-wrap: wrap;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    #map {
+        height: 400px;
+    }
+}
+
+.flight-details {
+    margin: 15px;
+    padding: 18px;
+    background: #ffffff;
+    color: #222222;
+    border: 1px solid #d8dce3;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    font-family: Arial, sans-serif;
+}
+
+.flight-details h3 {
+    margin-top: 0;
+    color: #164e9b;
+}
+
+.flight-details p {
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.flight-details strong {
+    display: inline-block;
+    min-width: 100px;
+}

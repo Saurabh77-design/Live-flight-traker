@@ -1,0 +1,18 @@
+
+# Python virtual environments
+.venv/
+backend/.venv/
+
+# Secret credentials
+.env
+backend/.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Node dependencies
+node_modules/
+
+# Large training dataset
+backend/ml/data/flight_delays.csv
