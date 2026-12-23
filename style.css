@@ -1,124 +1,568 @@
 
-/* Apply consistent sizing */
+/* ==========================================
+   1. GLOBAL STYLES
+========================================== */
+
 * {
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f1f5f9;
-    color: #172033;
+:root {
+    --primary: #102b4e;
+    --primary-light: #164e9b;
+    --accent: #087eaf;
+    --accent-hover: #06658c;
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --text: #172033;
+    --muted: #64748b;
+    --border: #dbe3ed;
+    --success: #15803d;
+    --warning: #d97706;
+    --danger: #dc2626;
 }
 
-/* Header design */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   2. HEADER
+========================================== */
+
 header {
-    background-color: #102b4e;
+    background: linear-gradient(
+        120deg,
+        #102b4e,
+        #164e9b
+    );
+
     color: white;
     text-align: center;
-    padding: 22px 15px;
+    padding: 30px 15px;
+    box-shadow: 0 3px 12px rgba(15, 35, 65, 0.15);
 }
 
 header h1 {
     margin: 0 0 8px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
 header p {
     margin: 0;
+    color: #dbeafe;
+    font-size: 15px;
 }
 
-/* Main content */
+
+/* ==========================================
+   3. MAIN LAYOUT
+========================================== */
+
 main {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 20px;
+    padding: 28px 22px;
 }
 
-/* Search area */
+
+/* ==========================================
+   4. FLIGHT SEARCH
+========================================== */
+
 .search {
     display: flex;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 15px;
+    background: var(--surface);
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(15, 35, 65, 0.04);
 }
 
 input {
-    flex: 1;
     min-width: 0;
-    padding: 12px;
-    font-size: 16px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+.search input {
+    flex: 1;
+}
+
+input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(8, 126, 175, 0.12);
+}
+
+
+/* ==========================================
+   5. BUTTONS
+========================================== */
+
 button {
-    padding: 12px 18px;
-    background-color: #087eaf;
+    padding: 12px 20px;
+    background: var(--accent);
     color: white;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
 }
 
 button:hover {
-    background-color: #06658c;
+    background: var(--accent-hover);
+    transform: translateY(-1px);
 }
 
-/* Status message */
+button:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ==========================================
+   6. AIRCRAFT STATUS
+========================================== */
+
 #status {
-    color: #475569;
-    margin: 12px 0;
+    color: var(--muted);
+    margin: 14px 0;
+    font-size: 14px;
+    font-weight: 500;
 }
 
-/* Map container */
+
+/* ==========================================
+   7. LIVE AIRCRAFT MAP
+========================================== */
+
 #map {
     height: 500px;
     width: 100%;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
     overflow: hidden;
+    box-shadow: 0 4px 16px rgba(15, 35, 65, 0.08);
 }
 
-/* Responsive design for phones */
-@media (max-width: 500px) {
-    main {
-        padding: 12px;
-    }
 
-    .search {
-        flex-wrap: wrap;
-    }
-
-    button {
-        width: 100%;
-    }
-
-    #map {
-        height: 400px;
-    }
-}
+/* ==========================================
+   8. AIRCRAFT DETAILS CARD
+========================================== */
 
 .flight-details {
-    margin: 15px;
-    padding: 18px;
-    background: #ffffff;
-    color: #222222;
-    border: 1px solid #d8dce3;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-    font-family: Arial, sans-serif;
+    margin: 22px 0;
+    padding: 22px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(15, 35, 65, 0.05);
 }
 
 .flight-details h3 {
     margin-top: 0;
-    color: #164e9b;
+    margin-bottom: 16px;
+    color: var(--primary-light);
+    font-size: 20px;
 }
 
 .flight-details p {
-    margin: 10px 0;
+    margin: 11px 0;
     overflow-wrap: anywhere;
+    color: #475569;
 }
 
 .flight-details strong {
     display: inline-block;
-    min-width: 100px;
+    min-width: 110px;
+    color: var(--text);
+}
+
+
+/* ==========================================
+   9. FLIGHT DELAY PREDICTION SECTION
+========================================== */
+
+.prediction-section {
+    margin-top: 30px;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(15, 35, 65, 0.06);
+}
+
+.prediction-section h2 {
+    margin: 0 0 10px;
+    color: var(--primary);
+    font-size: 25px;
+}
+
+.prediction-section > p:first-of-type {
+    margin: 0 0 25px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   10. PREDICTION FORM
+========================================== */
+
+#predictionForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    min-height: 46px;
+}
+
+#predictBtn {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-width: 210px;
+    margin-top: 5px;
+    padding: 14px 22px;
+    background: var(--primary-light);
+}
+
+#predictBtn:hover {
+    background: var(--primary);
+}
+
+
+/* ==========================================
+   11. PREDICTION STATUS
+========================================== */
+
+#predictionStatus {
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* ==========================================
+   12. PREDICTION RESULT CARD
+========================================== */
+
+.prediction-result {
+    margin-top: 22px;
+    padding: 24px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    animation: fadeIn 0.35s ease;
+}
+
+.prediction-result h3 {
+    margin: 0 0 20px;
+    color: var(--primary);
+    font-size: 21px;
+}
+
+.prediction-result p {
+    margin: 12px 0;
+    color: #475569;
+    font-size: 15px;
+}
+
+.prediction-result strong {
+    color: var(--text);
+}
+
+#resultFlight {
+    font-weight: 700;
+    color: var(--primary-light);
+}
+
+#resultProbability {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary-light);
+}
+
+#resultPrediction {
+    font-weight: 700;
+}
+
+#resultPrediction.delayed {
+    color: var(--danger);
+}
+
+#resultPrediction.on-time {
+    color: var(--success);
+}
+
+
+/* ==========================================
+   13. PROBABILITY PROGRESS BAR
+========================================== */
+
+.probability-container {
+    width: 100%;
+    height: 13px;
+    margin-top: 22px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.probability-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--warning);
+    border-radius: 20px;
+    transition: width 0.7s ease;
+}
+
+
+/* ==========================================
+   14. PREDICTION DISCLAIMER
+========================================== */
+
+.prediction-disclaimer {
+    margin-top: 20px;
+    padding: 12px 15px;
+    background: #eff6ff;
+    border-left: 4px solid var(--accent);
+    border-radius: 5px;
+    color: #475569;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   15. ANIMATION
+========================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   16. TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 768px) {
+
+    main {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    #map {
+        height: 420px;
+    }
+
+    .prediction-section {
+        padding: 20px;
+    }
+
+    #predictionForm {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    #predictBtn {
+        width: 100%;
+    }
+}
+
+
+/* ==========================================
+   17. MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 500px) {
+
+    main {
+        padding: 12px;
+    }
+
+    header {
+        padding: 22px 12px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    header p {
+        font-size: 13px;
+    }
+
+    .search {
+        flex-direction: column;
+        padding: 12px;
+    }
+
+    .search button {
+        width: 100%;
+    }
+
+    #map {
+        height: 350px;
+    }
+
+    .flight-details {
+        padding: 16px;
+        margin: 16px 0;
+    }
+
+    .flight-details strong {
+        min-width: 95px;
+    }
+
+    .prediction-section {
+        padding: 17px;
+        margin-top: 20px;
+    }
+
+    .prediction-section h2 {
+        font-size: 21px;
+    }
+
+    .prediction-result {
+        padding: 17px;
+    }
+
+    #predictBtn {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   DASHBOARD STATISTICS
+========================================== */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.stat-card {
+    background: #ffffff;
+    padding: 22px;
+    border: 1px solid #dbe3ed;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(15, 35, 65, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(15, 35, 65, 0.09);
+}
+
+.stat-card h3 {
+    margin: 0 0 12px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-card p {
+    margin: 0;
+    color: #102b4e;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 400px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+}
+/* Aircraft direction markers */
+
+.aircraft-div-icon {
+    background: transparent;
+    border: none;
+}
+
+.aircraft-marker {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: center center;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+}
+
+.aircraft-marker svg {
+    display: block;
 }

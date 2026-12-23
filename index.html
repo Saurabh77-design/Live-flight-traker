@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Real-Time Flight Tracker</title>
+    <title>Real-Time Flight Tracker & Delay Predictor</title>
 
     <!-- Leaflet map stylesheet -->
     <link
@@ -13,17 +13,23 @@
         href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     >
 
-    <!-- Our own CSS file -->
+    <!-- Our CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
     <header>
         <h1>✈ Flight Tracker</h1>
-        <p>Track flight locations on the map</p>
+        <p>Track live aircraft and predict flight delays using AI</p>
     </header>
 
     <main>
+
+        <!-- ================================= -->
+        <!-- FLIGHT SEARCH SECTION             -->
+        <!-- ================================= -->
+
         <section class="search">
             <input
                 type="text"
@@ -34,33 +40,246 @@
             <button id="searchBtn">Search Flight</button>
         </section>
 
-        <p id="status">Loading sample flights...</p>
+        <!-- Aircraft status -->
+        <p id="status">Loading aircraft data...</p>
+        <!-- Dashboard Statistics -->
+        <section class="dashboard-stats">
 
+            <div class="stat-card">
+                <h3>Total Aircraft</h3>
+                <p id="totalAircraft">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Airborne</h3>
+                <p id="airborneAircraft">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>On Ground</h3>
+                <p id="groundAircraft">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>API Status</h3>
+                <p id="apiStatus">Connecting...</p>
+            </div>
+
+        </section>
+
+        <!-- Live aircraft map -->
         <div id="map"></div>
-        
-         
-<div id="flightDetails" class="flight-details">
-    <h3>Aircraft Details</h3>
-    <p id="detailMessage">Click an aircraft marker to view its details.</p>
 
-    <div id="detailContent" hidden>
-        <p><strong>Callsign:</strong> <span id="detailCallsign">-</span></p>
-        <p><strong>Country:</strong> <span id="detailCountry">-</span></p>
-        <p><strong>Altitude:</strong> <span id="detailAltitude">-</span></p>
-        <p><strong>Speed:</strong> <span id="detailSpeed">-</span></p>
-        <p><strong>Heading:</strong> <span id="detailHeading">-</span></p>
-        <p><strong>Latitude:</strong> <span id="detailLatitude">-</span></p>
-        <p><strong>Longitude:</strong> <span id="detailLongitude">-</span></p>
-    </div>
-</div>
 
+        <!-- ================================= -->
+        <!-- AIRCRAFT DETAILS SECTION          -->
+        <!-- ================================= -->
+
+        <div id="flightDetails" class="flight-details">
+
+            <h3>Aircraft Details</h3>
+
+            <p id="detailMessage">
+                Click an aircraft marker to view its details.
+            </p>
+
+            <div id="detailContent" hidden>
+
+                <p><strong>Callsign:</strong>
+                    <span id="detailCallsign">-</span>
+                </p>
+
+                <p><strong>Country:</strong>
+                    <span id="detailCountry">-</span>
+                </p>
+
+                <p><strong>Altitude:</strong>
+                    <span id="detailAltitude">-</span>
+                </p>
+
+                <p><strong>Speed:</strong>
+                    <span id="detailSpeed">-</span>
+                </p>
+
+                <p><strong>Heading:</strong>
+                    <span id="detailHeading">-</span>
+                </p>
+
+                <p><strong>Latitude:</strong>
+                    <span id="detailLatitude">-</span>
+                </p>
+
+                <p><strong>Longitude:</strong>
+                    <span id="detailLongitude">-</span>
+                </p>
+
+            </div>
+        </div>
+
+
+        <!-- ================================= -->
+        <!-- FLIGHT DELAY PREDICTION SECTION   -->
+        <!-- ================================= -->
+
+        <section id="delayPrediction" class="prediction-section">
+
+            <h2>✈ Flight Delay Predictor</h2>
+
+            <p>
+                Enter flight details to estimate the probability
+                of a departure delay using our trained ML model.
+            </p>
+
+            <form id="predictionForm">
+
+                <div class="form-group">
+
+                    <label for="airline">Airline Code</label>
+
+                    <input
+                        type="text"
+                        id="airline"
+                        placeholder="Example: AA"
+                        maxlength="5"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="origin">Origin Airport</label>
+
+                    <input
+                        type="text"
+                        id="origin"
+                        placeholder="Example: JFK"
+                        maxlength="3"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="destination">Destination Airport</label>
+
+                    <input
+                        type="text"
+                        id="destination"
+                        placeholder="Example: LAX"
+                        maxlength="3"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="flightDate">Flight Date</label>
+
+                    <input
+                        type="date"
+                        id="flightDate"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="departureTime">Scheduled Departure Time</label>
+
+                    <input
+                        type="time"
+                        id="departureTime"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="distance">Flight Distance (miles)</label>
+
+                    <input
+                        type="number"
+                        id="distance"
+                        placeholder="Example: 2475"
+                        min="1"
+                        step="any"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit" id="predictBtn">
+                    Predict Flight Delay
+                </button>
+
+            </form>
+
+
+            <!-- Prediction loading/status -->
+            <p id="predictionStatus" aria-live="polite"></p>
+
+
+            <!-- Prediction result -->
+            <div id="predictionResult" class="prediction-result" hidden>
+
+                <h3>Prediction Result</h3>
+
+                <p>
+                    <strong>Flight:</strong>
+                    <span id="resultFlight">-</span>
+                </p>
+
+                <p>
+                    <strong>Delay Probability:</strong>
+                    <span id="resultProbability">-</span>
+                </p>
+
+                <p>
+                    <strong>Prediction:</strong>
+                    <span id="resultPrediction">-</span>
+                </p>
+
+                <p>
+                    <strong>Delay Threshold:</strong>
+                    <span id="resultThreshold">15 minutes</span>
+                </p>
+
+                <div class="probability-container">
+                    <div
+                        id="probabilityBar"
+                        class="probability-bar"
+                        style="width: 0%"
+                    ></div>
+                </div>
+
+            </div>
+
+            <p class="prediction-disclaimer">
+                Note: Predictions are estimates generated from historical
+                training data and are not confirmed live flight delays.
+            </p>
+
+        </section>
 
     </main>
+
 
     <!-- Leaflet JavaScript library -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <!-- Our own JavaScript file -->
+    <!-- Our JavaScript -->
     <script src="script.js"></script>
+
 </body>
 </html>
